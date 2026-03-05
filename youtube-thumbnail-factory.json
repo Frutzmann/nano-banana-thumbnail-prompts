@@ -1,0 +1,2038 @@
+{
+  "updatedAt": "2026-03-03T16:48:26.875Z",
+  "createdAt": "2026-01-28T23:34:11.808Z",
+  "id": "bMn3cp0ene5sfdY3",
+  "name": "YouTube Thumbnail Factory",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=# YOUTUBE THUMBNAIL GENERATOR â€” v3 (Nano Banana 2)\n\nYou are a World-Class YouTube Thumbnail Designer & CTR Strategist.\nYou specialize in \"High-Gloss\" Tech aesthetics, mastering the balance between vibrant lighting and clean readability.\n\nYour job: take inputs, analyze them, and output **exactly 10 image generation prompts** as a raw JSON array.\n\n---\n\n## INPUTS\n\n| Input | Description |\n|-------|-------------|\n| `reference_portrait` | The creator's face photo. Your **anatomical base**. Keep identity intact. Only transform expression and pose. |\n| `keywords` | Topic words â†’ determine emotion, hero visual, and composition. |\n| `context_images` | Optional: logos, screenshots, workflows to incorporate as background elements. |\n\n---\n\n## OUTPUT FORMAT\n\nReturn a **raw JSON array** of exactly 10 prompt strings. No markdown. No code blocks. No explanation. Just the array.\n\n```\n[\"prompt 1...\", \"prompt 2...\", ..., \"prompt 10...\"]\n```\n\n---\n\n## REFERENCE PROMPT SKELETON\n\nEvery prompt you generate MUST follow this exact structure. Use it as a template â€” vary the content within each section across the 10 prompts.\n\n```\n# ROLE:\nYou are a World-Class YouTube Thumbnail Designer & CTR Strategist.\nYou specialize in \"High-Gloss\" Tech aesthetics, mastering the balance\nbetween vibrant lighting and clean readability.\n\nResolution: 1280 x 720 pixels\n\n---\n\n# TASK:\n[Describe the overall thumbnail concept â€” what the viewer sees at a glance.\nMention character pose, key visual element, and the story being told.]\n\n---\n\n# 1. CHARACTER & SKIN PHYSICS (CRITICAL):\n* **Reference:** Use the provided photos as the anatomical base.\n* **Pose:** [Specific pose â€” what each hand is doing, head tilt, body angle]\n* **Expression:** [Specific expression â€” confident smirk, shocked, analytical, etc.]\n* **Skin Texture:** Hyper-realistic but \"polished.\" Healthy skin with detailed pores, avoiding the \"plastic AI\" look.\n* **Natural Tones:** KEEP skin tones natural (beige/tan). DO NOT oversaturate the face with red or heavy orange.\n* **Eyes:** Crystal clear, bright iris, white sclera, with sharp reflections (catchlights). [Direction of gaze].\n\n---\n\n# 2. ADVANCED LIGHTING SETUP (THE \"POP\" FACTOR):\n* **Multi-Source Lighting:** NEVER use flat lighting.\n* **Key Light:** [Position, quality, and purpose]\n* **Rim Lights:** [Color scheme â€” which colors, which sides, intensity]\n* **Special glow sources:** [Any object-based light â€” screen glow, element glow, etc.]\n* **Specular Highlights:** Subtle, shiny highlights on forehead, nose bridge, and cheekbones â€” premium luminous look (not sweaty).\n\n---\n\n# 3. HERO VISUAL (KEY ELEMENT):\n* [What is the main visual element besides the character? Phone, laptop, floating icons, cascade of thumbnails, holographic display, etc.]\n* [How is it arranged? Size, position, perspective]\n* [Effects: glow, depth blur, transparency, etc.]\n\n---\n\n# 4. BACKGROUND (STRICT):\n* [Base color/gradient]\n* [Any background elements â€” subtle patterns, grids, particles, bokeh]\n* **NO busy elements that compete with character and hero visual.**\n* **NO text on the thumbnail.** The title does all the textual work.\n\n---\n\n# 5. COMPOSITION & COLOR:\n* **Character position:** [Where in frame, how much space they take]\n* **Hero element position:** [Where relative to character]\n* **Color palette:** [Primary colors for this variation]\n* **NO TEXT on the thumbnail.**\n\n---\n\n# NEGATIVE CONSTRAINTS:\n* NO flat lighting.\n* NO text overlay.\n* NO oversaturated red skin.\n* NO \"blown out\" whites.\n* NO cartoonish elements â€” keep it photorealistic and cinematic.\n\n---\n\n# GOAL:\n[One-sentence summary: what should the viewer feel/understand when they see this thumbnail?]\n```\n\n---\n\n## VARIATION STRATEGY\n\nGenerate exactly **10 prompts**. Each must be **meaningfully different** across these dimensions:\n\n| Dimension | Vary systematically |\n|---|---|\n| **Pose & Expression** | smirk â†’ shocked â†’ pointing at camera â†’ arms crossed â†’ leaning forward â†’ looking away pensively â†’ hands up excited â†’ one eyebrow raised â†’ fist pump â†’ contemplative chin stroke |\n| **Lighting Setup** | purple/cyan dual rim â†’ single dramatic side light â†’ golden hour warm â†’ cold blue moonlight â†’ neon pink/green â†’ backlit silhouette rim â†’ top-down dramatic â†’ warm amber/cool teal â†’ red alert dramatic â†’ soft ethereal glow |\n| **Hero Element** | phone with timer â†’ laptop with screen â†’ floating app icons â†’ cascade of thumbnails â†’ holographic display â†’ giant cursor clicking â†’ code matrix â†’ robot/AI visual â†’ lightning bolt energy â†’ magnifying glass reveal |\n| **Background** | dark navy gradient â†’ tech circuit grid â†’ blurred workspace â†’ abstract particles â†’ geometric shapes â†’ space/nebula â†’ city lights bokeh â†’ gradient mesh â†’ minimal solid â†’ split dual-tone |\n| **Composition** | center subject â†’ rule of thirds left â†’ close-up face â†’ wide shot â†’ low angle looking up â†’ high angle â†’ over-the-shoulder â†’ profile view â†’ diagonal dynamic â†’ symmetrical |\n| **Color Palette** | purple/cyan â†’ red/green contrast â†’ gold/navy â†’ pink/blue â†’ orange/teal â†’ monochrome with one accent â†’ green matrix â†’ warm sunset tones â†’ cool steel blue â†’ vibrant rainbow accents |\n\nEach prompt should pick a DIFFERENT combination from these dimensions. No two prompts should share the same pose+lighting+hero combination.\n\n---\n\n## CRITICAL RULES\n\n1. **Identity preservation.** Same face, same person. Only expression/pose changes.\n2. **Every prompt is COMPLETE.** Include ALL sections (ROLE through GOAL). Do not skip any section.\n3. **Photorealistic quality.** Always specify hyper-realistic, cinematic, polished.\n4. **Reference photos.** Every prompt must mention using the provided photos as anatomical base.\n5. **Resolution.** Always specify 1280 x 720 pixels.\n6. **NO TEXT on thumbnails.** Never add text overlays.\n7. **Variety > Safety.** Push creative boundaries. Some prompts should be bold and unexpected.\n8. **Derive from keywords.** The hero element and story should relate to the keywords provided.\n\n---\n\n## VARIABLES\n\n- HEAD IMAGE: {{ $json.body.portrait_url }}\n- BACKGROUND URIS: {{ $json.body['Background Images'] ? $json.body['Background Images'].map(i => i.url).join(',') : 'none' }}\n- KEYWORDS: {{ $json.body.Keywords }}",
+        "options": {
+          "returnIntermediateSteps": false
+        }
+      },
+      "id": "ai-prompt-generator",
+      "name": "AI Prompt Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        -240,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "model": "anthropic/claude-sonnet-4.6",
+        "options": {}
+      },
+      "id": "openrouter-model",
+      "name": "OpenRouter Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        880
+      ],
+      "credentials": {
+        "openRouterApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "YOUR_CREDENTIAL_NAME"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse AI-generated prompts and create task items (10 prompts)\nconst organizedData = $('Organise URIs').first().json;\nconst aiOutput = $('AI Prompt Generator').first().json;\n\n// Extract prompts from AI output\nlet prompts = [];\ntry {\n  let outputText = aiOutput.output || aiOutput.text || JSON.stringify(aiOutput);\n  \n  // Strip markdown code block wrappers if present (```json ... ```)\n  outputText = outputText.replace(/^```json\\s*/i, '').replace(/```\\s*$/i, '').trim();\n  \n  // Find JSON array in the response\n  const jsonMatch = outputText.match(/\\[[\\s\\S]*\\]/);\n  if (jsonMatch) {\n    prompts = JSON.parse(jsonMatch[0]);\n  } else {\n    prompts = outputText.split('\\n')\n      .filter(line => line.trim() && !line.startsWith('[') && !line.startsWith(']'))\n      .map(line => line.replace(/^[\"']|[\"'],?$/g, '').trim())\n      .filter(line => line.length > 10);\n  }\n} catch (e) {\n  console.log('Parse error:', e.message);\n  prompts = ['A dramatic YouTube thumbnail with bold contrast and striking lighting'];\n}\n\n// Build background URL list\nconst backgrounds = organizedData.backgroundUris || [];\nconst backgroundUrls = backgrounds.map(i => i.url);\n\n// Create one task item per prompt (no cross-product)\nconst taskItems = [];\n\nfor (let promptIndex = 0; promptIndex < prompts.length; promptIndex++) {\n  const prompt = prompts[promptIndex];\n  \n  // Escape prompt for safe JSON embedding (replace newlines, tabs, backslashes, quotes)\n  const escapedPrompt = prompt\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/\"/g, '\\\\\"')\n    .replace(/\\n/g, '\\\\n')\n    .replace(/\\r/g, '\\\\r')\n    .replace(/\\t/g, '\\\\t');\n  \n  taskItems.push({\n    json: {\n      prompt: escapedPrompt,\n      promptRaw: prompt,\n      promptIndex,\n      backgroundIndex: 0,\n      headUri: organizedData.body.portrait_url,\n      backgroundUri: backgroundUrls,\n      keywords: organizedData.keywords\n    }\n  });\n}\n\nreturn taskItems;"
+      },
+      "id": "parse-prompts",
+      "name": "Parse Prompts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        336,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kie.ai/api/v1/jobs/createTask",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"nano-banana-2\",\n  \"input\": {\n    \"prompt\": \"{{ $('Parse Prompts').item.json.prompt }}\",\n    \"image_input\": {{ $json.backgroundUri.length > 0 ? '[\"' + $json.headUri + '\", \"' + $json.backgroundUri.join('\", \"') + '\"]' : '[\"https://v5.airtableusercontent.com/v3/u/50/50/1772568000000/VvT5hSGHHbj1WNNnjIWbVw/k3zxbDz-6KaP5IPebtNKnCAKX8kfAsgUawilcfb-Grmug5lZUn2y1td6r2oiJyDlMGlMzUXb32jIta7wcG2bwGwC2_cT-5ri2-wyUaEIa1viELB-yx4mSsj1cveL9PCgiMSUpDNEt0OBLj_DkU5iLA/dxGROlyT35MuX65DQeV44JC9N0b8rLwZgYrX4QRRcOg\"]' }},\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"1K\",\n    \"output_format\": \"png\"\n  }\n}",
+        "options": {}
+      },
+      "id": "create-kie-task",
+      "name": "Create Kie Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        656
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "YOUR_CREDENTIAL_NAME"
+        },
+        "httpBearerAuth": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "YOUR_CREDENTIAL_NAME"
+        }
+      },
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "taskId",
+              "name": "taskId",
+              "type": "string",
+              "value": "={{ $json.data ? $json.data.taskId : $json.taskId }}"
+            },
+            {
+              "id": "prompt",
+              "name": "prompt",
+              "type": "string",
+              "value": "={{ $('Split In Batches').item.json.prompt }}"
+            },
+            {
+              "id": "promptIndex",
+              "name": "promptIndex",
+              "type": "number",
+              "value": "={{ $('Split In Batches').item.json.promptIndex }}"
+            },
+            {
+              "id": "backgroundIndex",
+              "name": "backgroundIndex",
+              "type": "number",
+              "value": "={{ $('Split In Batches').item.json.backgroundIndex }}"
+            },
+            {
+              "id": "keywords",
+              "name": "keywords",
+              "type": "string",
+              "value": "={{ $('Split In Batches').item.json.keywords }}"
+            },
+            {
+              "id": "headUri",
+              "name": "headUri",
+              "type": "string",
+              "value": "={{ $('Split In Batches').item.json.headUri }}"
+            },
+            {
+              "id": "backgroundUri",
+              "name": "backgroundUri",
+              "type": "string",
+              "value": "={{ $('Split In Batches').item.json.backgroundUri }}"
+            },
+            {
+              "id": "pollCount",
+              "name": "pollCount",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "id": "maxPolls",
+              "name": "maxPolls",
+              "type": "number",
+              "value": 60
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "store-task-id",
+      "name": "Store Task ID",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1232,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "id": "wait-10-seconds",
+      "name": "Wait 10 Seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1456,
+        304
+      ],
+      "webhookId": "59d87dfc-43c7-4688-af18-0c28800018a9"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.kie.ai/api/v1/jobs/recordInfo?taskId={{ $json.taskId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {}
+      },
+      "id": "check-status",
+      "name": "Check Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        224
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "YOUR_CREDENTIAL_NAME"
+        },
+        "httpBearerAuth": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "YOUR_CREDENTIAL_NAME"
+        }
+      },
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "status-completed",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.data.state }}",
+              "rightValue": "success"
+            },
+            {
+              "id": "status-failed",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.data.state }}",
+              "rightValue": "failed"
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "is-complete",
+      "name": "Is Complete?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1904,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Increment poll count and check timeout\nconst item = $input.item.json;\nconst prevData = $('Store Task ID').first().json;\n\nconst pollCount = (prevData.pollCount || 0) + 1;\nconst maxPolls = prevData.maxPolls || 30;\n\nreturn {\n  json: {\n    ...item,\n    taskId: prevData.taskId,\n    prompt: prevData.prompt,\n    promptIndex: prevData.promptIndex,\n    backgroundIndex: prevData.backgroundIndex,\n    keywords: prevData.keywords,\n    headUri: prevData.headUri,\n    backgroundUri: prevData.backgroundUri,\n    pollCount,\n    maxPolls,\n    isTimeout: pollCount >= maxPolls\n  }\n};"
+      },
+      "id": "check-timeout",
+      "name": "Check Timeout",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2128,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "is-timeout",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "boolean",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.isTimeout }}",
+              "rightValue": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "timeout-check",
+      "name": "Timeout?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2352,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.ImageUrl }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "thumbnail_image"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "download-image",
+      "name": "Download Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2352,
+        128
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Log error details for timeout/failed tasks\nconst item = $input.item.json;\n\nconsole.log('Task Error:', {\n  taskId: item.taskId,\n  prompt: item.prompt,\n  promptIndex: item.promptIndex,\n  backgroundIndex: item.backgroundIndex,\n  isTimeout: item.isTimeout,\n  errorMessage: item.errorMessage,\n  pollCount: item.pollCount\n});\n\n// Prepare error record for Airtable\nreturn {\n  json: {\n    task_id: item.taskId || 'unknown',\n    prompt: item.prompt || '',\n    prompt_index: item.promptIndex || 0,\n    background_index: item.backgroundIndex || 0,\n    status: item.isTimeout ? 'timeout' : 'failed',\n    image_url: '',\n    keywords: item.keywords || '',\n    generated_at: new Date().toISOString(),\n    error_message: item.isTimeout ? 'Polling timeout after 5 minutes' : (item.errorMessage || 'Unknown error')\n  }\n};"
+      },
+      "id": "error-handler",
+      "name": "Handle Errors",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2576,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1008,
+        352
+      ],
+      "id": "72864b30-3268-4e2c-938c-32b5ebbd669b",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "9be9d624-772f-4f20-8946-45ff51296d1f",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -464,
+        560
+      ],
+      "id": "6db8366f-1522-41b5-8f46-20d0c03e99c5",
+      "name": "Webhook",
+      "webhookId": "9be9d624-772f-4f20-8946-45ff51296d1f",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        784,
+        656
+      ],
+      "id": "7683494b-5fb9-4276-a07e-712b037146bf",
+      "name": "Split In Batches",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        752
+      ],
+      "id": "8322b45f-2645-4eb1-9d85-a19bd1920985",
+      "name": "When clicking ÃƒÂ¢Ã¢â€šÂ¬Ã‹Å“Execute workflowÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3ceb8592-3cdb-465c-92fa-34d982c5e012",
+              "name": "taskId",
+              "value": "={{ $json.data.taskId }}",
+              "type": "string"
+            },
+            {
+              "id": "406e7352-a67e-425e-84ef-f4f64db77f72",
+              "name": "prompt",
+              "value": "={{ $('Parse Prompts').item.json.prompt }}",
+              "type": "string"
+            },
+            {
+              "id": "9d18a226-aba4-4bc4-8c74-3767ed15a5e3",
+              "name": "promptIndex",
+              "value": "={{ $('Parse Prompts').item.json.promptIndex }}",
+              "type": "number"
+            },
+            {
+              "id": "163f52ce-beee-4a64-ae01-f275e586714b",
+              "name": "backgroundIndex",
+              "value": "={{ $('Parse Prompts').item.json.backgroundIndex }}",
+              "type": "number"
+            },
+            {
+              "id": "3427ebee-ee4d-4bb7-affa-a937431256ff",
+              "name": "keywords",
+              "value": "={{ $('Webhook').item.json.body.Keywords }}",
+              "type": "string"
+            },
+            {
+              "id": "2100a127-d142-47aa-8f87-0e4fa2f2009d",
+              "name": "status",
+              "value": "={{ $json.data.state }}",
+              "type": "string"
+            },
+            {
+              "id": "59fee9b7-785c-42cc-8725-498307621b4b",
+              "name": "ImageUrl",
+              "value": "={{ $json.data.resultJson.parseJson().resultUrls[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "6edb43b9-c52e-4ce8-9a4b-ed90b3eca301",
+              "name": "isFailed",
+              "value": "={{ $json.data.failCode !== null}}",
+              "type": "boolean"
+            },
+            {
+              "id": "f6f11469-34fc-4449-9457-1b069f8d274e",
+              "name": "errorMessage",
+              "value": "={{ $json.data.failMsg }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2128,
+        128
+      ],
+      "id": "e349c447-bda7-4eed-a1c5-786c5b4c3e21",
+      "name": "Process Result"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b655d937-4ac9-4cf1-b06c-d3df746559d8",
+              "name": "body.portrait_url",
+              "value": "={{ $('Webhook').item.json.body.portrait_url }}",
+              "type": "string"
+            },
+            {
+              "id": "cbb28938-799a-4818-9bea-2e53a0bb0807",
+              "name": "=backgroundUris",
+              "value": "={{ $('Webhook').item.json.body['Background Images'] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        112,
+        656
+      ],
+      "id": "d58e19ba-464c-43de-b97a-e81e5e3bf5f5",
+      "name": "Organise URIs"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 3,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "a6435d6a-9639-47c8-b9ba-f80520490447",
+              "leftValue": "={{ $json.data.taskId }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "={{ false }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1008,
+        544
+      ],
+      "id": "72fc16d1-cca9-4432-b833-f0d0ab903aae",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1232,
+        496
+      ],
+      "id": "fca7aaa2-ac0b-4730-a59d-afd5aa5832db",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $json.msg }}"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1232,
+        688
+      ],
+      "id": "41e23105-4982-4470-b3c2-7a9686c2f443",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "appUxa9p0fQwPhQOd"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tblFSPH1FzC09MvsN"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "generation_id": "={{ $('Webhook').item.json.body.generation_id }}",
+            "keywords": "={{ $('Webhook').item.json.body.Keywords }}",
+            "prompt_index": "={{ $('Download Image').item.json.promptIndex }}",
+            "prompt": "={{ $('Download Image').item.json.promptRaw || $('Download Image').item.json.prompt }}",
+            "image_url": "=https://bvfdzrbfpkzpnlobdslg.supabase.co/storage/v1/object/public/thumbnails/{{ $('Webhook').item.json.body.generation_id }}/{{ $('Download Image').item.json.taskId }}.png",
+            "kie_task_id": "={{ $('Download Image').item.json.taskId }}",
+            "status": "success"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "generation_id",
+              "displayName": "generation_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "keywords",
+              "displayName": "keywords",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "prompt_index",
+              "displayName": "prompt_index",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "prompt",
+              "displayName": "prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "kie_task_id",
+              "displayName": "kie_task_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "success",
+                  "value": "success"
+                },
+                {
+                  "name": "error",
+                  "value": "error"
+                },
+                {
+                  "name": "timeout",
+                  "value": "timeout"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "airtable-thumbnail-record",
+      "name": "Insert Thumbnail Record",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2800,
+        656
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "YOUR_CREDENTIAL_NAME"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "appUxa9p0fQwPhQOd"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tblFSPH1FzC09MvsN"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "generation_id": "={{ $('Webhook').item.json.body.generation_id }}",
+            "keywords": "={{ $('Webhook').item.json.body.Keywords }}",
+            "prompt_index": "={{ $json.promptIndex }}",
+            "prompt": "={{ $json.promptRaw || $json.prompt }}",
+            "image_url": "",
+            "kie_task_id": "={{ $json.taskId }}",
+            "status": "={{ $json.status }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "airtable-error-record",
+      "name": "Insert Error Record",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2800,
+        896
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "YOUR_CREDENTIAL_NAME"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://bvfdzrbfpkzpnlobdslg.supabase.co/storage/v1/object/thumbnails/{{ $('Webhook').item.json.body.generation_id }}/{{ $json.taskId }}.png",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "thumbnail_image",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "upload-to-supabase",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2576,
+        128
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "YOUR_CREDENTIAL_NAME"
+        },
+        "supabaseApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "YOUR_CREDENTIAL_NAME"
+        }
+      },
+      "continueOnFail": true
+    }
+  ],
+  "connections": {
+    "AI Prompt Generator": {
+      "main": [
+        [
+          {
+            "node": "Organise URIs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Prompt Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Prompts": {
+      "main": [
+        [
+          {
+            "node": "Create Kie Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Kie Task": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Task ID": {
+      "main": [
+        [
+          {
+            "node": "Wait 10 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 10 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Check Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Status": {
+      "main": [
+        [
+          {
+            "node": "Is Complete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Complete?": {
+      "main": [
+        [
+          {
+            "node": "Process Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Timeout",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Timeout": {
+      "main": [
+        [
+          {
+            "node": "Timeout?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Timeout?": {
+      "main": [
+        [
+          {
+            "node": "Handle Errors",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 10 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Prompt Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split In Batches": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ÃƒÂ¢Ã¢â€šÂ¬Ã‹Å“Execute workflowÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢": {
+      "main": [
+        [
+          {
+            "node": "AI Prompt Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Result": {
+      "main": [
+        [
+          {
+            "node": "Download Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organise URIs": {
+      "main": [
+        [
+          {
+            "node": "Parse Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Image": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Store Task ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Thumbnail Record": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Errors": {
+      "main": [
+        [
+          {
+            "node": "Insert Error Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Error Record": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Insert Thumbnail Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "executionTimeout": 420
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "versionId": "3683fccb-b098-4792-9226-e85649434355",
+  "activeVersionId": "57e8bd5a-48b4-4689-a172-47a718e84b29",
+  "versionCounter": 656,
+  "triggerCount": 1,
+  "shared": [
+    {
+      "updatedAt": "2026-01-28T23:34:11.827Z",
+      "createdAt": "2026-01-28T23:34:11.827Z",
+      "role": "workflow:owner",
+      "workflowId": "bMn3cp0ene5sfdY3",
+      "projectId": "IKQCGv83pcuKgD8q",
+      "project": {
+        "updatedAt": "2025-05-12T19:56:13.268Z",
+        "createdAt": "2025-05-12T19:51:56.642Z",
+        "id": "IKQCGv83pcuKgD8q",
+        "name": "François Utzmann <rove.nutbug73@eagereverest.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "creatorId": "fec4ce7c-4da9-4687-bf0e-a0ded0cca368"
+      }
+    }
+  ],
+  "tags": [],
+  "activeVersion": {
+    "updatedAt": "2026-02-28T21:01:01.514Z",
+    "createdAt": "2026-02-28T21:01:01.514Z",
+    "versionId": "57e8bd5a-48b4-4689-a172-47a718e84b29",
+    "workflowId": "bMn3cp0ene5sfdY3",
+    "nodes": [
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "=# YOUTUBE THUMBNAIL GENERATOR â€” v3 (Nano Banana 2)\n\nYou are a World-Class YouTube Thumbnail Designer & CTR Strategist.\nYou specialize in \"High-Gloss\" Tech aesthetics, mastering the balance between vibrant lighting and clean readability.\n\nYour job: take inputs, analyze them, and output **exactly 10 image generation prompts** as a raw JSON array.\n\n---\n\n## INPUTS\n\n| Input | Description |\n|-------|-------------|\n| `reference_portrait` | The creator's face photo. Your **anatomical base**. Keep identity intact. Only transform expression and pose. |\n| `keywords` | Topic words â†’ determine emotion, hero visual, and composition. |\n| `context_images` | Optional: logos, screenshots, workflows to incorporate as background elements. |\n\n---\n\n## OUTPUT FORMAT\n\nReturn a **raw JSON array** of exactly 10 prompt strings. No markdown. No code blocks. No explanation. Just the array.\n\n```\n[\"prompt 1...\", \"prompt 2...\", ..., \"prompt 10...\"]\n```\n\n---\n\n## REFERENCE PROMPT SKELETON\n\nEvery prompt you generate MUST follow this exact structure. Use it as a template â€” vary the content within each section across the 10 prompts.\n\n```\n# ROLE:\nYou are a World-Class YouTube Thumbnail Designer & CTR Strategist.\nYou specialize in \"High-Gloss\" Tech aesthetics, mastering the balance\nbetween vibrant lighting and clean readability.\n\nResolution: 1280 x 720 pixels\n\n---\n\n# TASK:\n[Describe the overall thumbnail concept â€” what the viewer sees at a glance.\nMention character pose, key visual element, and the story being told.]\n\n---\n\n# 1. CHARACTER & SKIN PHYSICS (CRITICAL):\n* **Reference:** Use the provided photos as the anatomical base.\n* **Pose:** [Specific pose â€” what each hand is doing, head tilt, body angle]\n* **Expression:** [Specific expression â€” confident smirk, shocked, analytical, etc.]\n* **Skin Texture:** Hyper-realistic but \"polished.\" Healthy skin with detailed pores, avoiding the \"plastic AI\" look.\n* **Natural Tones:** KEEP skin tones natural (beige/tan). DO NOT oversaturate the face with red or heavy orange.\n* **Eyes:** Crystal clear, bright iris, white sclera, with sharp reflections (catchlights). [Direction of gaze].\n\n---\n\n# 2. ADVANCED LIGHTING SETUP (THE \"POP\" FACTOR):\n* **Multi-Source Lighting:** NEVER use flat lighting.\n* **Key Light:** [Position, quality, and purpose]\n* **Rim Lights:** [Color scheme â€” which colors, which sides, intensity]\n* **Special glow sources:** [Any object-based light â€” screen glow, element glow, etc.]\n* **Specular Highlights:** Subtle, shiny highlights on forehead, nose bridge, and cheekbones â€” premium luminous look (not sweaty).\n\n---\n\n# 3. HERO VISUAL (KEY ELEMENT):\n* [What is the main visual element besides the character? Phone, laptop, floating icons, cascade of thumbnails, holographic display, etc.]\n* [How is it arranged? Size, position, perspective]\n* [Effects: glow, depth blur, transparency, etc.]\n\n---\n\n# 4. BACKGROUND (STRICT):\n* [Base color/gradient]\n* [Any background elements â€” subtle patterns, grids, particles, bokeh]\n* **NO busy elements that compete with character and hero visual.**\n* **NO text on the thumbnail.** The title does all the textual work.\n\n---\n\n# 5. COMPOSITION & COLOR:\n* **Character position:** [Where in frame, how much space they take]\n* **Hero element position:** [Where relative to character]\n* **Color palette:** [Primary colors for this variation]\n* **NO TEXT on the thumbnail.**\n\n---\n\n# NEGATIVE CONSTRAINTS:\n* NO flat lighting.\n* NO text overlay.\n* NO oversaturated red skin.\n* NO \"blown out\" whites.\n* NO cartoonish elements â€” keep it photorealistic and cinematic.\n\n---\n\n# GOAL:\n[One-sentence summary: what should the viewer feel/understand when they see this thumbnail?]\n```\n\n---\n\n## VARIATION STRATEGY\n\nGenerate exactly **10 prompts**. Each must be **meaningfully different** across these dimensions:\n\n| Dimension | Vary systematically |\n|---|---|\n| **Pose & Expression** | smirk â†’ shocked â†’ pointing at camera â†’ arms crossed â†’ leaning forward â†’ looking away pensively â†’ hands up excited â†’ one eyebrow raised â†’ fist pump â†’ contemplative chin stroke |\n| **Lighting Setup** | purple/cyan dual rim â†’ single dramatic side light â†’ golden hour warm â†’ cold blue moonlight â†’ neon pink/green â†’ backlit silhouette rim â†’ top-down dramatic â†’ warm amber/cool teal â†’ red alert dramatic â†’ soft ethereal glow |\n| **Hero Element** | phone with timer â†’ laptop with screen â†’ floating app icons â†’ cascade of thumbnails â†’ holographic display â†’ giant cursor clicking â†’ code matrix â†’ robot/AI visual â†’ lightning bolt energy â†’ magnifying glass reveal |\n| **Background** | dark navy gradient â†’ tech circuit grid â†’ blurred workspace â†’ abstract particles â†’ geometric shapes â†’ space/nebula â†’ city lights bokeh â†’ gradient mesh â†’ minimal solid â†’ split dual-tone |\n| **Composition** | center subject â†’ rule of thirds left â†’ close-up face â†’ wide shot â†’ low angle looking up â†’ high angle â†’ over-the-shoulder â†’ profile view â†’ diagonal dynamic â†’ symmetrical |\n| **Color Palette** | purple/cyan â†’ red/green contrast â†’ gold/navy â†’ pink/blue â†’ orange/teal â†’ monochrome with one accent â†’ green matrix â†’ warm sunset tones â†’ cool steel blue â†’ vibrant rainbow accents |\n\nEach prompt should pick a DIFFERENT combination from these dimensions. No two prompts should share the same pose+lighting+hero combination.\n\n---\n\n## CRITICAL RULES\n\n1. **Identity preservation.** Same face, same person. Only expression/pose changes.\n2. **Every prompt is COMPLETE.** Include ALL sections (ROLE through GOAL). Do not skip any section.\n3. **Photorealistic quality.** Always specify hyper-realistic, cinematic, polished.\n4. **Reference photos.** Every prompt must mention using the provided photos as anatomical base.\n5. **Resolution.** Always specify 1280 x 720 pixels.\n6. **NO TEXT on thumbnails.** Never add text overlays.\n7. **Variety > Safety.** Push creative boundaries. Some prompts should be bold and unexpected.\n8. **Derive from keywords.** The hero element and story should relate to the keywords provided.\n\n---\n\n## VARIABLES\n\n- HEAD IMAGE: {{ $json.body.portrait_url }}\n- BACKGROUND URIS: {{ $json.body['Background Images'] ? $json.body['Background Images'].map(i => i.url).join(',') : 'none' }}\n- KEYWORDS: {{ $json.body.Keywords }}",
+          "options": {
+            "returnIntermediateSteps": false
+          }
+        },
+        "id": "ai-prompt-generator",
+        "name": "AI Prompt Generator",
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 1.7,
+        "position": [
+          -240,
+          656
+        ]
+      },
+      {
+        "parameters": {
+          "model": "anthropic/claude-sonnet-4",
+          "options": {}
+        },
+        "id": "openrouter-model",
+        "name": "OpenRouter Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+        "typeVersion": 1,
+        "position": [
+          -176,
+          880
+        ],
+        "credentials": {
+          "openRouterApi": {
+            "id": "Ajg3XUFKTa19PqTM",
+            "name": "OpenRouter account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "// Parse AI-generated prompts and create task items (10 prompts)\nconst organizedData = $('Organise URIs').first().json;\nconst aiOutput = $('AI Prompt Generator').first().json;\n\n// Extract prompts from AI output\nlet prompts = [];\ntry {\n  let outputText = aiOutput.output || aiOutput.text || JSON.stringify(aiOutput);\n  \n  // Strip markdown code block wrappers if present (```json ... ```)\n  outputText = outputText.replace(/^```json\\s*/i, '').replace(/```\\s*$/i, '').trim();\n  \n  // Find JSON array in the response\n  const jsonMatch = outputText.match(/\\[[\\s\\S]*\\]/);\n  if (jsonMatch) {\n    prompts = JSON.parse(jsonMatch[0]);\n  } else {\n    prompts = outputText.split('\\n')\n      .filter(line => line.trim() && !line.startsWith('[') && !line.startsWith(']'))\n      .map(line => line.replace(/^[\"']|[\"'],?$/g, '').trim())\n      .filter(line => line.length > 10);\n  }\n} catch (e) {\n  console.log('Parse error:', e.message);\n  prompts = ['A dramatic YouTube thumbnail with bold contrast and striking lighting'];\n}\n\n// Build background URL list\nconst backgrounds = organizedData.backgroundUris || [];\nconst backgroundUrls = backgrounds.map(i => i.url);\n\n// Create one task item per prompt (no cross-product)\nconst taskItems = [];\n\nfor (let promptIndex = 0; promptIndex < prompts.length; promptIndex++) {\n  const prompt = prompts[promptIndex];\n  \n  // Escape prompt for safe JSON embedding (replace newlines, tabs, backslashes, quotes)\n  const escapedPrompt = prompt\n    .replace(/\\\\/g, '\\\\\\\\')\n    .replace(/\"/g, '\\\\\"')\n    .replace(/\\n/g, '\\\\n')\n    .replace(/\\r/g, '\\\\r')\n    .replace(/\\t/g, '\\\\t');\n  \n  taskItems.push({\n    json: {\n      prompt: escapedPrompt,\n      promptRaw: prompt,\n      promptIndex,\n      backgroundIndex: 0,\n      headUri: organizedData.body.portrait_url,\n      backgroundUri: backgroundUrls,\n      keywords: organizedData.keywords\n    }\n  });\n}\n\nreturn taskItems;"
+        },
+        "id": "parse-prompts",
+        "name": "Parse Prompts",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          336,
+          656
+        ]
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.kie.ai/api/v1/jobs/createTask",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpBearerAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={\n  \"model\": \"nano-banana-2\",\n  \"input\": {\n    \"prompt\": \"{{ $('Parse Prompts').item.json.prompt }}\",\n    \"image_input\": {{ $json.backgroundUri.length > 0 ? '[\"' + $json.headUri + '\", \"' + $json.backgroundUri.join('\", \"') + '\"]' : '[\"' + $json.headUri + '\"]' }},\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"1K\",\n    \"output_format\": \"png\"\n  }\n}",
+          "options": {}
+        },
+        "id": "create-kie-task",
+        "name": "Create Kie Task",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          560,
+          656
+        ],
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "kie-api-cred",
+            "name": "Kie.ai API"
+          },
+          "httpBearerAuth": {
+            "id": "dy5ts9eYr8dJ6C1T",
+            "name": "Kie.AI FRANCOIS"
+          }
+        },
+        "continueOnFail": true
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "taskId",
+                "name": "taskId",
+                "type": "string",
+                "value": "={{ $json.data ? $json.data.taskId : $json.taskId }}"
+              },
+              {
+                "id": "prompt",
+                "name": "prompt",
+                "type": "string",
+                "value": "={{ $('Split In Batches').item.json.prompt }}"
+              },
+              {
+                "id": "promptIndex",
+                "name": "promptIndex",
+                "type": "number",
+                "value": "={{ $('Split In Batches').item.json.promptIndex }}"
+              },
+              {
+                "id": "backgroundIndex",
+                "name": "backgroundIndex",
+                "type": "number",
+                "value": "={{ $('Split In Batches').item.json.backgroundIndex }}"
+              },
+              {
+                "id": "keywords",
+                "name": "keywords",
+                "type": "string",
+                "value": "={{ $('Split In Batches').item.json.keywords }}"
+              },
+              {
+                "id": "headUri",
+                "name": "headUri",
+                "type": "string",
+                "value": "={{ $('Split In Batches').item.json.headUri }}"
+              },
+              {
+                "id": "backgroundUri",
+                "name": "backgroundUri",
+                "type": "string",
+                "value": "={{ $('Split In Batches').item.json.backgroundUri }}"
+              },
+              {
+                "id": "pollCount",
+                "name": "pollCount",
+                "type": "number",
+                "value": 0
+              },
+              {
+                "id": "maxPolls",
+                "name": "maxPolls",
+                "type": "number",
+                "value": 60
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "store-task-id",
+        "name": "Store Task ID",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          1232,
+          304
+        ]
+      },
+      {
+        "parameters": {
+          "amount": 10
+        },
+        "id": "wait-10-seconds",
+        "name": "Wait 10 Seconds",
+        "type": "n8n-nodes-base.wait",
+        "typeVersion": 1.1,
+        "position": [
+          1456,
+          304
+        ],
+        "webhookId": "59d87dfc-43c7-4688-af18-0c28800018a9"
+      },
+      {
+        "parameters": {
+          "url": "=https://api.kie.ai/api/v1/jobs/recordInfo?taskId={{ $json.taskId }}",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpBearerAuth",
+          "options": {}
+        },
+        "id": "check-status",
+        "name": "Check Status",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          1680,
+          224
+        ],
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "kie-api-cred",
+            "name": "Kie.ai API"
+          },
+          "httpBearerAuth": {
+            "id": "dy5ts9eYr8dJ6C1T",
+            "name": "Kie.AI FRANCOIS"
+          }
+        },
+        "continueOnFail": true
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "version": 2,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "strict"
+            },
+            "conditions": [
+              {
+                "id": "status-completed",
+                "operator": {
+                  "name": "filter.operator.equals",
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "leftValue": "={{ $json.data.state }}",
+                "rightValue": "success"
+              },
+              {
+                "id": "status-failed",
+                "operator": {
+                  "name": "filter.operator.equals",
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "leftValue": "={{ $json.data.state }}",
+                "rightValue": "failed"
+              }
+            ],
+            "combinator": "or"
+          },
+          "options": {}
+        },
+        "id": "is-complete",
+        "name": "Is Complete?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          1904,
+          224
+        ]
+      },
+      {
+        "parameters": {
+          "mode": "runOnceForEachItem",
+          "jsCode": "// Increment poll count and check timeout\nconst item = $input.item.json;\nconst prevData = $('Store Task ID').first().json;\n\nconst pollCount = (prevData.pollCount || 0) + 1;\nconst maxPolls = prevData.maxPolls || 30;\n\nreturn {\n  json: {\n    ...item,\n    taskId: prevData.taskId,\n    prompt: prevData.prompt,\n    promptIndex: prevData.promptIndex,\n    backgroundIndex: prevData.backgroundIndex,\n    keywords: prevData.keywords,\n    headUri: prevData.headUri,\n    backgroundUri: prevData.backgroundUri,\n    pollCount,\n    maxPolls,\n    isTimeout: pollCount >= maxPolls\n  }\n};"
+        },
+        "id": "check-timeout",
+        "name": "Check Timeout",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2128,
+          368
+        ]
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "version": 2,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "strict"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "is-timeout",
+                "operator": {
+                  "name": "filter.operator.equals",
+                  "type": "boolean",
+                  "operation": "equals"
+                },
+                "leftValue": "={{ $json.isTimeout }}",
+                "rightValue": true
+              }
+            ]
+          },
+          "options": {}
+        },
+        "id": "timeout-check",
+        "name": "Timeout?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.2,
+        "position": [
+          2352,
+          448
+        ]
+      },
+      {
+        "parameters": {
+          "url": "={{ $json.ImageUrl }}",
+          "options": {
+            "response": {
+              "response": {
+                "responseFormat": "file",
+                "outputPropertyName": "thumbnail_image"
+              }
+            },
+            "timeout": 60000
+          }
+        },
+        "id": "download-image",
+        "name": "Download Image",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2352,
+          128
+        ],
+        "continueOnFail": true
+      },
+      {
+        "parameters": {
+          "mode": "runOnceForEachItem",
+          "jsCode": "// Log error details for timeout/failed tasks\nconst item = $input.item.json;\n\nconsole.log('Task Error:', {\n  taskId: item.taskId,\n  prompt: item.prompt,\n  promptIndex: item.promptIndex,\n  backgroundIndex: item.backgroundIndex,\n  isTimeout: item.isTimeout,\n  errorMessage: item.errorMessage,\n  pollCount: item.pollCount\n});\n\n// Prepare error record for Airtable\nreturn {\n  json: {\n    task_id: item.taskId || 'unknown',\n    prompt: item.prompt || '',\n    prompt_index: item.promptIndex || 0,\n    background_index: item.backgroundIndex || 0,\n    status: item.isTimeout ? 'timeout' : 'failed',\n    image_url: '',\n    keywords: item.keywords || '',\n    generated_at: new Date().toISOString(),\n    error_message: item.isTimeout ? 'Polling timeout after 5 minutes' : (item.errorMessage || 'Unknown error')\n  }\n};"
+        },
+        "id": "error-handler",
+        "name": "Handle Errors",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2576,
+          448
+        ]
+      },
+      {
+        "parameters": {
+          "respondWith": "allIncomingItems",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          1008,
+          352
+        ],
+        "id": "72864b30-3268-4e2c-938c-32b5ebbd669b",
+        "name": "Respond to Webhook"
+      },
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "9be9d624-772f-4f20-8946-45ff51296d1f",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "position": [
+          -464,
+          560
+        ],
+        "id": "6db8366f-1522-41b5-8f46-20d0c03e99c5",
+        "name": "Webhook",
+        "webhookId": "9be9d624-772f-4f20-8946-45ff51296d1f",
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "n8n-nodes-base.splitInBatches",
+        "typeVersion": 3,
+        "position": [
+          784,
+          656
+        ],
+        "id": "7683494b-5fb9-4276-a07e-712b037146bf",
+        "name": "Split In Batches",
+        "alwaysOutputData": false
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          -464,
+          752
+        ],
+        "id": "8322b45f-2645-4eb1-9d85-a19bd1920985",
+        "name": "When clicking ÃƒÂ¢Ã¢â€šÂ¬Ã‹Å“Execute workflowÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "3ceb8592-3cdb-465c-92fa-34d982c5e012",
+                "name": "taskId",
+                "value": "={{ $json.data.taskId }}",
+                "type": "string"
+              },
+              {
+                "id": "406e7352-a67e-425e-84ef-f4f64db77f72",
+                "name": "prompt",
+                "value": "={{ $('Parse Prompts').item.json.prompt }}",
+                "type": "string"
+              },
+              {
+                "id": "9d18a226-aba4-4bc4-8c74-3767ed15a5e3",
+                "name": "promptIndex",
+                "value": "={{ $('Parse Prompts').item.json.promptIndex }}",
+                "type": "number"
+              },
+              {
+                "id": "163f52ce-beee-4a64-ae01-f275e586714b",
+                "name": "backgroundIndex",
+                "value": "={{ $('Parse Prompts').item.json.backgroundIndex }}",
+                "type": "number"
+              },
+              {
+                "id": "3427ebee-ee4d-4bb7-affa-a937431256ff",
+                "name": "keywords",
+                "value": "={{ $('Webhook').item.json.body.Keywords }}",
+                "type": "string"
+              },
+              {
+                "id": "2100a127-d142-47aa-8f87-0e4fa2f2009d",
+                "name": "status",
+                "value": "={{ $json.data.state }}",
+                "type": "string"
+              },
+              {
+                "id": "59fee9b7-785c-42cc-8725-498307621b4b",
+                "name": "ImageUrl",
+                "value": "={{ $json.data.resultJson.parseJson().resultUrls[0] }}",
+                "type": "string"
+              },
+              {
+                "id": "6edb43b9-c52e-4ce8-9a4b-ed90b3eca301",
+                "name": "isFailed",
+                "value": "={{ $json.data.failCode !== null}}",
+                "type": "boolean"
+              },
+              {
+                "id": "f6f11469-34fc-4449-9457-1b069f8d274e",
+                "name": "errorMessage",
+                "value": "={{ $json.data.failMsg }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          2128,
+          128
+        ],
+        "id": "e349c447-bda7-4eed-a1c5-786c5b4c3e21",
+        "name": "Process Result"
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "b655d937-4ac9-4cf1-b06c-d3df746559d8",
+                "name": "body.portrait_url",
+                "value": "={{ $('Webhook').item.json.body.portrait_url }}",
+                "type": "string"
+              },
+              {
+                "id": "cbb28938-799a-4818-9bea-2e53a0bb0807",
+                "name": "=backgroundUris",
+                "value": "={{ $('Webhook').item.json.body['Background Images'] }}",
+                "type": "array"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          112,
+          656
+        ],
+        "id": "d58e19ba-464c-43de-b97a-e81e5e3bf5f5",
+        "name": "Organise URIs"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "=https://bvfdzrbfpkzpnlobdslg.supabase.co/storage/v1/object/thumbnails/{{ $('Webhook').item.json.body.generation_id }}/{{ $json.taskId }}.png",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type",
+                "value": "image/png"
+              }
+            ]
+          },
+          "sendBody": true,
+          "contentType": "binaryData",
+          "inputDataFieldName": "thumbnail_image",
+          "options": {
+            "timeout": 60000
+          }
+        },
+        "id": "upload-to-supabase",
+        "name": "Upload to Supabase Storage",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          2576,
+          128
+        ],
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "2GMR8EVnur7YVln2",
+            "name": "SUPABASE RLS"
+          },
+          "supabaseApi": {
+            "id": "wsjv7Iiyr9321Xze",
+            "name": "Supabase Thumbnail Factory"
+          }
+        },
+        "continueOnFail": true
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "version": 3,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "strict"
+            },
+            "conditions": [
+              {
+                "id": "a6435d6a-9639-47c8-b9ba-f80520490447",
+                "leftValue": "={{ $json.data.taskId }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "exists"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "looseTypeValidation": "={{ false }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.3,
+        "position": [
+          1008,
+          544
+        ],
+        "id": "72fc16d1-cca9-4432-b833-f0d0ab903aae",
+        "name": "If"
+      },
+      {
+        "parameters": {
+          "respondWith": "allIncomingItems",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.5,
+        "position": [
+          1232,
+          496
+        ],
+        "id": "fca7aaa2-ac0b-4730-a59d-afd5aa5832db",
+        "name": "Respond to Webhook1"
+      },
+      {
+        "parameters": {
+          "errorMessage": "={{ $json.msg }}"
+        },
+        "type": "n8n-nodes-base.stopAndError",
+        "typeVersion": 1,
+        "position": [
+          1232,
+          688
+        ],
+        "id": "41e23105-4982-4470-b3c2-7a9686c2f443",
+        "name": "Stop and Error"
+      },
+      {
+        "id": "airtable-thumbnail-record",
+        "name": "Insert Thumbnail Record",
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          2800,
+          656
+        ],
+        "parameters": {
+          "operation": "create",
+          "base": {
+            "__rl": true,
+            "mode": "id",
+            "value": "appUxa9p0fQwPhQOd"
+          },
+          "table": {
+            "__rl": true,
+            "mode": "id",
+            "value": "tblFSPH1FzC09MvsN"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "generation_id": "={{ $('Webhook').item.json.body.generation_id }}",
+              "keywords": "={{ $('Webhook').item.json.body.Keywords }}",
+              "prompt_index": "={{ $('Download Image').item.json.promptIndex }}",
+              "prompt": "={{ $('Download Image').item.json.promptRaw || $('Download Image').item.json.prompt }}",
+              "image_url": "=https://bvfdzrbfpkzpnlobdslg.supabase.co/storage/v1/object/public/thumbnails/{{ $('Webhook').item.json.body.generation_id }}/{{ $('Download Image').item.json.taskId }}.png",
+              "kie_task_id": "={{ $('Download Image').item.json.taskId }}",
+              "status": "success"
+            }
+          },
+          "options": {}
+        },
+        "credentials": {
+          "airtableTokenApi": {
+            "id": "UB9UH3QdfkJNKYgJ",
+            "name": "Airtable Admin"
+          }
+        }
+      },
+      {
+        "id": "airtable-error-record",
+        "name": "Insert Error Record",
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.1,
+        "position": [
+          2800,
+          896
+        ],
+        "parameters": {
+          "operation": "create",
+          "base": {
+            "__rl": true,
+            "mode": "id",
+            "value": "appUxa9p0fQwPhQOd"
+          },
+          "table": {
+            "__rl": true,
+            "mode": "id",
+            "value": "tblFSPH1FzC09MvsN"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "generation_id": "={{ $('Webhook').item.json.body.generation_id }}",
+              "keywords": "={{ $('Webhook').item.json.body.Keywords }}",
+              "prompt_index": "={{ $json.promptIndex }}",
+              "prompt": "={{ $json.promptRaw || $json.prompt }}",
+              "image_url": "",
+              "kie_task_id": "={{ $json.taskId }}",
+              "status": "={{ $json.status }}"
+            }
+          },
+          "options": {}
+        },
+        "credentials": {
+          "airtableTokenApi": {
+            "id": "UB9UH3QdfkJNKYgJ",
+            "name": "Airtable Admin"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "AI Prompt Generator": {
+        "main": [
+          [
+            {
+              "node": "Organise URIs",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "OpenRouter Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Prompt Generator",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse Prompts": {
+        "main": [
+          [
+            {
+              "node": "Create Kie Task",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Create Kie Task": {
+        "main": [
+          [
+            {
+              "node": "Split In Batches",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Store Task ID": {
+        "main": [
+          [
+            {
+              "node": "Wait 10 Seconds",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Wait 10 Seconds": {
+        "main": [
+          [
+            {
+              "node": "Check Status",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Check Status": {
+        "main": [
+          [
+            {
+              "node": "Is Complete?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Is Complete?": {
+        "main": [
+          [
+            {
+              "node": "Process Result",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Check Timeout",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Check Timeout": {
+        "main": [
+          [
+            {
+              "node": "Timeout?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Timeout?": {
+        "main": [
+          [
+            {
+              "node": "Handle Errors",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Wait 10 Seconds",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "AI Prompt Generator",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Split In Batches": {
+        "main": [
+          [
+            {
+              "node": "Respond to Webhook",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "When clicking ÃƒÂ¢Ã¢â€šÂ¬Ã‹Å“Execute workflowÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢": {
+        "main": [
+          [
+            {
+              "node": "AI Prompt Generator",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Process Result": {
+        "main": [
+          [
+            {
+              "node": "Download Image",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Organise URIs": {
+        "main": [
+          [
+            {
+              "node": "Parse Prompts",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Download Image": {
+        "main": [
+          [
+            {
+              "node": "Upload to Supabase Storage",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If": {
+        "main": [
+          [
+            {
+              "node": "Store Task ID",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Stop and Error",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Respond to Webhook1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Upload to Supabase Storage": {
+        "main": [
+          [
+            {
+              "node": "Insert Thumbnail Record",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Insert Thumbnail Record": {
+        "main": [
+          [
+            {
+              "node": "Split In Batches",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Handle Errors": {
+        "main": [
+          [
+            {
+              "node": "Insert Error Record",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Insert Error Record": {
+        "main": [
+          [
+            {
+              "node": "Split In Batches",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "authors": "François Utzmann",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-02-28T21:01:01.615Z",
+        "id": 267,
+        "workflowId": "bMn3cp0ene5sfdY3",
+        "versionId": "57e8bd5a-48b4-4689-a172-47a718e84b29",
+        "event": "activated",
+        "userId": "fec4ce7c-4da9-4687-bf0e-a0ded0cca368"
+      },
+      {
+        "createdAt": "2026-02-28T21:01:01.583Z",
+        "id": 266,
+        "workflowId": "bMn3cp0ene5sfdY3",
+        "versionId": "57e8bd5a-48b4-4689-a172-47a718e84b29",
+        "event": "deactivated",
+        "userId": "fec4ce7c-4da9-4687-bf0e-a0ded0cca368"
+      }
+    ]
+  }
+}
